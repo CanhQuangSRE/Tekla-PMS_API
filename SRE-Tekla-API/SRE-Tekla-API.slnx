@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="SRE-Tekla-API/SRE-Tekla-API.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="Debug|Any CPU" Project="x64" />
+  </Project>
+  <Project Path="TeklaAgent/TeklaAgent.csproj" Id="49dc43ab-3eea-40b8-8cb5-85d91d32125b">
+    <Platform Solution="Debug|x64" Project="x64" />
+  </Project>
+</Solution>

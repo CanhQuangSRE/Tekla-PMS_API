@@ -1,0 +1,882 @@
+{
+  "info": {
+    "_postman_id": "c8f66a59-9cbe-41da-bf4a-19c5fc22b930",
+    "name": "SRE-Tekla-API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53871688"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"159SRE-PM\",\r\n  \"email\": \"trihv@sre-vn.com\",\r\n  \"password\": \"Sre@2026\",\r\n  \"role\": \"User\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.token) {\r",
+                  "    pm.environment.set(\"token\", jsonData.token);\r",
+                  "    console.log(\"Đã lưu Token tự động vào biến môi trường!\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"Admin\",\r\n  \"password\": \"Sre@2026\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "revoke-api-key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.token) {\r",
+                  "    pm.environment.set(\"token\", jsonData.token);\r",
+                  "    console.log(\"Đã lưu Token tự động vào biến môi trường!\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/Auth/api-key/revoke/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Auth",
+                "api-key",
+                "revoke",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "generate-api-key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.token) {\r",
+                  "    pm.environment.set(\"token\", jsonData.token);\r",
+                  "    console.log(\"Đã lưu Token tự động vào biến môi trường!\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"clientName\": \"PMS-Executive-3\",\r\n  \"validDays\": 30\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Auth/api-key/generate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Auth",
+                "api-key",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "list-api-key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.token) {\r",
+                  "    pm.environment.set(\"token\", jsonData.token);\r",
+                  "    console.log(\"Đã lưu Token tự động vào biến môi trường!\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/Auth/api-key/list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Auth",
+                "api-key",
+                "list"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "UDA",
+      "item": [
+        {
+          "name": "get-by-tab",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"tabName\": \"pipe_attributes\",\r\n  \"inpFilePath\": \"C:\\\\Users\\\\PC DELL\\\\Downloads\\\\Ita_Dev\\\\SRE-Tekla-API\\\\TeklaAgent\\\\inp\\\\objects.inp\",\r\n  \"partId\": 0\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Uda/get-by-tab",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Uda",
+                "get-by-tab"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-beams",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/Uda/get-beams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Uda",
+                "get-beams"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-part-udas",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"partId\": 857005,\r\n  \"inpFilePath\": \"C:\\\\Users\\\\PC DELL\\\\Downloads\\\\Ita_Dev\\\\SRE-Tekla-API\\\\TeklaAgent\\\\inp\\\\objects.inp\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Uda/get-part-udas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Uda",
+                "get-part-udas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "IfcExport",
+      "item": [
+        {
+          "name": "export",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"targetFilePath\": \"D:\\\\TeklaExport\\\\ExportResultTest.ifc\",\r\n  \"format\": \"IFC2X3\", // \"IFC2X3\" hoặc \"IFC4\"\r\n  \"scopeIndex\": 0, // 0: All, 1: Selected\r\n  \"objectColor\": \"SRE_STATUS\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/IfcExport/export",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "IfcExport",
+                "export"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "colors",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/IfcExport/colors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "IfcExport",
+                "colors"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TeklaConnection",
+      "item": [
+        {
+          "name": "test",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/TeklaConnection/test",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "TeklaConnection",
+                "test"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "GetAllUser",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/User",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "User"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetUserById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/User/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "User",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "change-role",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": 3,\r\n  \"newRole\": \"Admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/User/change-role",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "User",
+                "change-role"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sync",
+      "item": [
+        {
+          "name": "sync-model-to-db",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"inpFilePath\": \"C:\\\\Users\\\\PC DELL\\\\Downloads\\\\Ita_Dev\\\\SRE-Tekla-API\\\\TeklaAgent\\\\inp\\\\objects.inp\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Sync/sync-model-to-db",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Sync",
+                "sync-model-to-db"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update-parts-color",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"partIds\": [\r\n848278\r\n  ],\r\n  \"colorClass\": \"6\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Sync/update-parts-color",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Sync",
+                "update-parts-color"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "set-global-project-info",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"projectCode\": \"F4-OSS-JK-PP\",\r\n  \"facilityCode\": \"OSS-JK\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Sync/set-global-project-info",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Sync",
+                "set-global-project-info"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PmsSync",
+      "item": [
+        {
+          "name": "sync-cutting",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.token) {\r",
+                  "    pm.environment.set(\"token\", jsonData.token);\r",
+                  "    console.log(\"Đã lưu Token tự động vào biến môi trường!\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "text/plain",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "// cuttingCheckedResult : 1 = Yes, 2 = No, 0 = Empty\r\n{\r\n  \"projectCode\": \"F4-OSS-JK-PP\",\r\n  \"facilityCode\": \"OSS-JK\",\r\n  \"piecemarks\": [\r\n    {\r\n      \"piecemarkNo\": \"F4PL-S0104-0202.4-01A\",\r\n      \"cuttingCheckedResult\": 1, \r\n      \"cuttingDate\": \"2026-08-10T00:00:00Z\"\r\n    },\r\n     {\r\n      \"piecemarkNo\": \"FF4PL-S0104-0202.4-02B\",\r\n      \"cuttingCheckedResult\": 1, \r\n      \"cuttingDate\": \"2026-08-10T00:00:00Z\"\r\n    },\r\n     {\r\n      \"piecemarkNo\": \"F4PL-S0104-0202.4-03B\",\r\n      \"cuttingCheckedResult\": 1, \r\n      \"cuttingDate\": \"2026-08-10T00:00:00Z\"\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/PmsSync/sync-cutting",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "PmsSync",
+                "sync-cutting"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sync-fitup-ndt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.token) {\r",
+                  "    pm.environment.set(\"token\", jsonData.token);\r",
+                  "    console.log(\"Đã lưu Token tự động vào biến môi trường!\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "text/plain",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"projectCode\": \"F4-OSS-JK-PP\",\r\n  \"facilityCode\": \"OSS-JK\",\r\n  \"joints\": [\r\n    {\r\n      \"jointNo\": \"LS1-07A\", // 750593\r\n      \"levelCode\": 2,\r\n      \"component1No\": \"F4PL-S0104-0201.1-07A\",\r\n      \"component2No\": \"F4PL-S0104-0201.1-07B\",\r\n      \"dataType\": \"FITUP\",\r\n      \"productNo\": \"F4PL-S0104-0201.1-07\",\r\n      \"fitupCheckResult\": 2,\r\n      \"fitupDate\": \"2026-06-01T00:00:00Z\",\r\n      \"ndtCheckResult\": 2,\r\n      \"ndtDate\": \"2026-06-02T00:00:00Z\"\r\n    },\r\n    {\r\n      \"jointNo\": \"LS1-06A\", // 750270\r\n      \"levelCode\": 3,\r\n      \"component1No\": \"F4PL-S0104-0201.1-06A\",\r\n      \"component2No\": \"F4PL-S0104-0201.1-06B\",\r\n      \"dataType\": \"FITUP\",\r\n      \"productNo\": \"F4PL-S0104-0201.1-06\",\r\n      \"fitupCheckResult\": 1,\r\n      \"fitupDate\": \"2026-06-01T00:00:00Z\",\r\n      \"ndtCheckResult\": 1,\r\n      \"ndtDate\": \"2026-06-02T00:00:00Z\"\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/PmsSync/sync-fitup-ndt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "PmsSync",
+                "sync-fitup-ndt"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
